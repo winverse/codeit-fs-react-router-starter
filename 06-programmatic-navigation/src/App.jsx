@@ -14,7 +14,12 @@ function LoginPage() {
     <section className="panel">
       <h2>로그인</h2>
       <form onSubmit={(event) => event.preventDefault()}>
-        <input aria-label="이름" name="name" placeholder="이름" required />
+        <input
+          aria-label="이름"
+          name="name"
+          placeholder="이름"
+          required={true}
+        />
         <button type="submit">로그인</button>
       </form>
       <p className="hint">제출 후 대시보드로 이동하도록 구현해 보세요.</p>
