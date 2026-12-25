@@ -1,4 +1,5 @@
-import { Link, Route, Routes } from 'react-router';
+import { useState } from 'react';
+import { Link, Route, Routes, useNavigate } from 'react-router';
 
 function HomePage() {
   return (
@@ -10,15 +11,31 @@ function HomePage() {
 }
 
 function LoginPage() {
+  const navigate = useNavigate();
+  const [input, setInput] = useState('');
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (input === 'winverse') {
+      console.log('로그인');
+      navigate('/dashboard', { replace: true });
+    } else {
+      console.log('이름과 비밀번호가 일치하지 않습니다.');
+    }
+  };
+
   return (
     <section className="panel">
       <h2>로그인</h2>
-      <form onSubmit={(event) => event.preventDefault()}>
+      <form onSubmit={handleSubmit}>
         <input
           aria-label="이름"
           name="name"
           placeholder="이름"
           required={true}
+          onChange={(event) => setInput(event.target.value)}
+          value={input}
         />
         <button type="submit">로그인</button>
       </form>

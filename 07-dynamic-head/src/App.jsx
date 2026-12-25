@@ -2,19 +2,26 @@ import { Link, Route, Routes } from 'react-router';
 
 function HomePage() {
   return (
-    <section className="panel">
-      <h2>홈</h2>
-      <p>이 페이지에 title과 description meta를 추가해 보세요.</p>
-    </section>
+    <>
+      <title>홈 페이지</title>
+      <meta name="description" content="홈 화면 입니다." />
+      <section className="panel">
+        <h2>홈</h2>
+        <p>이 페이지에 title과 description meta를 추가해 보세요.</p>
+      </section>
+    </>
   );
 }
 
 function AboutPage() {
   return (
-    <section className="panel">
-      <h2>소개</h2>
-      <p>페이지별로 다른 문서 정보를 사용해 보세요.</p>
-    </section>
+    <>
+      <title>소개 페이지</title>
+      <section className="panel">
+        <h2>소개</h2>
+        <p>페이지별로 다른 문서 정보를 사용해 보세요.</p>
+      </section>
+    </>
   );
 }
 

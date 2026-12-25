@@ -1,4 +1,4 @@
-import { Link, Route, Routes } from 'react-router';
+import { Link, Navigate, Route, Routes } from 'react-router';
 
 function HomePage() {
   return (
@@ -18,6 +18,26 @@ function ProfilePage() {
   );
 }
 
+function LegacyProfilePage() {
+  return (
+    <section className="panel">
+      <h2>구버전 프로필</h2>
+      <p>옛날 프로필 주소입니다.</p>
+    </section>
+  );
+}
+
+function NotFoundPage() {
+  return (
+    <section>
+      <h2>없는 페이지 입니다.</h2>
+      <button>
+        <Link to="/">홈으로</Link>
+      </button>
+    </section>
+  );
+}
+
 export default function App() {
   return (
     <div className="app">
@@ -31,6 +51,11 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route
+          path="/legacy-profile"
+          element={<Navigate to="/profile" replace={true} />}
+        />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <p className="hint">
         Navigate 리다이렉트와 catch-all Route를 추가해 보세요.

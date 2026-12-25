@@ -1,14 +1,22 @@
+import { Routes, Route, Link } from 'react-router';
+import HomePage from './pages/Home';
+import AboutPage from './pages/About';
+import { useState } from 'react';
+import Layout from './components/Layout';
+
 export default function App() {
+  const [value, setValue] = useState(0);
   return (
-    <div className="app">
-      <h1>기본 라우팅</h1>
-      <section className="panel">
-        <h2>시작 화면</h2>
-        <p>
-          아직 URL과 화면이 연결되지 않았습니다. BrowserRouter, Routes, Route,
-          Link를 사용해 홈과 소개 페이지를 연결해 보세요.
-        </p>
-      </section>
-    </div>
+    <Layout>
+      <div className="app">
+        <h1>기본 라우팅</h1>
+        <div>value: {value}</div>
+        <button onClick={() => setValue((prev) => prev + 1)}>증가</button>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+        </Routes>
+      </div>
+    </Layout>
   );
 }
